@@ -35,12 +35,7 @@ def _git_repo() -> Iterator[Path]:
         subprocess.run(["git", "init"], cwd=root, check=True, capture_output=True)
         subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=root, check=True)
         subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
-        subprocess.run(
-            ["git", "commit", "--allow-empty", "-m", "init"],
-            cwd=root,
-            check=True,
-            capture_output=True,
-        )
+        subprocess.run(["git", "commit", "--allow-empty", "-m", "init"], cwd=root, check=True, capture_output=True)
         yield root
 
 
@@ -348,13 +343,7 @@ def test_current_branch_master():
     mod = _load_script()
     with _git_repo() as root:
         os.chdir(root)
-        branch = subprocess.run(
-            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
-            cwd=root,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
+        branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
         assert mod.current_branch() == branch
 
 
@@ -362,13 +351,7 @@ def test_current_branch_unborn_head():
     mod = _load_script()
     with _unborn_git_repo() as root, _preserve_cwd():
         os.chdir(root)
-        expected = subprocess.run(
-            ["git", "symbolic-ref", "--short", "HEAD"],
-            cwd=root,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
+        expected = subprocess.run(["git", "symbolic-ref", "--short", "HEAD"], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
         assert mod.current_branch() == expected
 
 
